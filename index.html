@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delhi NCR Metro — Route Visualizer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Delhi NCR Metro</h1>
+          <p>Route visualizer</p>
+        </div>
+      </header>
+
+      <div class="fields">
+        <div class="field">
+          <span class="field-label">From</span>
+          <div class="combo" id="fromBox">
+            <input type="text" placeholder="Search station…" autocomplete="off" />
+            <ul class="combo-list"></ul>
+          </div>
+        </div>
+
+        <button id="swapBtn" class="swap" title="Swap stations">⇅</button>
+
+        <div class="field">
+          <span class="field-label">To</span>
+          <div class="combo" id="toBox">
+            <input type="text" placeholder="Search station…" autocomplete="off" />
+            <ul class="combo-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="clearBtn" class="btn ghost">Clear</button>
+        <button id="fitBtn" class="btn ghost">Fit map</button>
+      </div>
+
+      <div id="result" class="result"></div>
+
+      <div class="legend" id="legend"></div>
+
+      <footer class="foot">
+        <span>Data: DMRC / NMRC / NCRTC</span>
+        <span>·</span>
+        <span>Not to scale</span>
+      </footer>
+    </aside>
+
+    <main id="mapwrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+
+      <div class="map-controls">
+        <button data-zoom="in" title="Zoom in">＋</button>
+        <button data-zoom="out" title="Zoom out">－</button>
+        <button data-zoom="reset" title="Reset view">⟲</button>
+      </div>
+
+      <div id="tooltip" class="tooltip"></div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
